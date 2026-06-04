@@ -1,8 +1,8 @@
-# Roadmap
+# Roadmap 
 
 ## Fase 1: Prototipo vendible
 
-- Definir nombre, publico y promesa.
+- Definir nombre, publico y promesa. amen sssssss
 - Crear pantallas principales.
 - Simular datos reales.
 - Preparar demo para mostrar a negocios.
