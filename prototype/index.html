@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Control Pro</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">CP</span>
+        <div>
+          <strong>Control Pro</strong>
+          <small>Demo tienda</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Principal">
+        <button class="nav-item active" data-view="dashboard">Panel</button>
+        <button class="nav-item" data-view="ventas">Ventas</button>
+        <button class="nav-item" data-view="productos">Productos</button>
+        <button class="nav-item" data-view="gastos">Gastos</button>
+        <button class="nav-item" data-view="clientes">Clientes</button>
+        <button class="nav-item" data-view="reportes">Reportes</button>
+      </nav>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Panel</h1>
+          <p>Resumen del negocio para tomar decisiones rapido.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="reset-demo">Reset demo</button>
+          <button class="primary-button" id="quick-sale">Nueva venta</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="metrics report-metrics">
+          <article>
+            <span>Ventas hoy</span>
+            <strong id="metric-sales">$0</strong>
+            <small id="metric-sales-detail">0 ventas</small>
+          </article>
+          <article>
+            <span>Ganancia estimada</span>
+            <strong id="metric-profit">$0</strong>
+            <small id="metric-profit-detail">Margen 0%</small>
+          </article>
+          <article>
+            <span>Gastos del mes</span>
+            <strong id="metric-expenses">$0</strong>
+            <small id="metric-expenses-detail">0 registros</small>
+          </article>
+          <article>
+            <span>Cartera pendiente</span>
+            <strong id="metric-debt">$0</strong>
+            <small id="metric-debt-detail">0 clientes</small>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Alertas de inventario</h2>
+              <button class="ghost-button" data-view-link="productos">Ver productos</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Existencias</th>
+                  <th>Minimo</th>
+                </tr>
+              </thead>
+              <tbody id="stock-alerts"></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Productos mas vendidos</h2>
+            </div>
+            <div class="ranking" id="ranking"></div>
+          </section>
+        </div>
+
+        <section class="panel insight">
+          <h2>Asistente inteligente</h2>
+          <p id="insight-text"></p>
+        </section>
+      </section>
+
+      <section class="view" id="ventas">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Venta rapida</h2>
+            <span class="status">Descuenta existencias</span>
+          </div>
+          <div class="sale-builder">
+            <label>
+              Producto
+              <select id="sale-product"></select>
+            </label>
+            <label>
+              Cantidad
+              <input id="sale-quantity" type="number" min="1" value="1">
+            </label>
+            <button class="primary-button" id="add-sale">Agregar</button>
+          </div>
+          <div id="sale-list" class="sale-list"></div>
+          <div class="sale-options">
+            <label>
+              Metodo de pago
+              <select id="sale-payment-method">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Credito">Credito</option>
+              </select>
+            </label>
+            <label id="sale-customer-wrap" hidden>
+              Cliente
+              <select id="sale-customer"></select>
+            </label>
+          </div>
+          <div class="sale-total">
+            <span>Total</span>
+            <strong id="sale-total">$0</strong>
+          </div>
+          <div class="receipt" id="sale-receipt" hidden></div>
+          <div class="modal-actions">
+            <button class="ghost-button" id="clear-sale" type="button">Limpiar</button>
+            <button class="primary-button" id="finish-sale" type="button">Finalizar venta</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Historial de ventas</h2>
+          </div>
+          <div id="sales-history" class="list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="productos">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Inventario</h2>
+            <button class="primary-button" id="new-product">Nuevo producto</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoria</th>
+                <th>Existencias</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-table"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="view" id="gastos">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Gastos recientes</h2>
+            <button class="primary-button" id="new-expense">Registrar gasto</button>
+          </div>
+          <div id="expenses-list" class="list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="clientes">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Clientes con saldo</h2>
+            <button class="primary-button" id="new-customer">Nuevo cliente</button>
+          </div>
+          <div id="customers-list" class="list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="reportes">
+        <div class="metrics">
+          <article>
+            <span>Ventas del mes</span>
+            <strong id="report-month-sales">$0</strong>
+            <small id="report-month-sales-detail">0 ventas</small>
+          </article>
+          <article>
+            <span>Ganancia bruta estimada</span>
+            <strong id="report-month-profit">$0</strong>
+            <small id="report-month-margin">Margen 0%</small>
+          </article>
+          <article>
+            <span>Gastos del mes</span>
+            <strong id="report-month-expenses">$0</strong>
+            <small id="report-month-expenses-detail">0 gastos</small>
+          </article>
+          <article>
+            <span>Ganancia neta estimada</span>
+            <strong id="report-net-profit">$0</strong>
+            <small>Bruta menos gastos</small>
+          </article>
+          <article>
+            <span>Cartera pendiente</span>
+            <strong id="report-debt">$0</strong>
+            <small id="report-debt-detail">0 clientes</small>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Metodos de pago</h2>
+            </div>
+            <div id="payment-report" class="report-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Gastos por categoria</h2>
+            </div>
+            <div id="expense-report" class="report-list"></div>
+          </section>
+        </div>
+
+        <div class="grid two">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Productos lideres</h2>
+            </div>
+            <div id="product-report" class="report-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Lectura del negocio</h2>
+            </div>
+            <div id="business-reading" class="reading"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="product-modal" hidden>
+      <form class="modal" id="product-form">
+        <div class="panel-head">
+          <h2>Nuevo producto</h2>
+          <button class="icon-button" type="button" id="close-product-modal" aria-label="Cerrar">x</button>
+        </div>
+
+        <input id="product-index" type="hidden">
+        <div class="form-grid">
+          <label>
+            Nombre
+            <input id="product-name" required placeholder="Ej: Gaseosa 1.5L">
+          </label>
+          <label>
+            Categoria
+            <input id="product-category" required placeholder="Ej: Bebidas">
+          </label>
+          <label>
+            Existencias
+            <input id="product-stock" type="number" min="0" required value="0">
+          </label>
+          <label>
+            Minimo de existencias
+            <input id="product-min-stock" type="number" min="0" required value="5">
+          </label>
+          <label>
+            Costo de compra
+            <input id="product-cost" type="number" min="0" required value="0">
+          </label>
+          <label>
+            Precio de venta
+            <input id="product-price" type="number" min="0" required value="0">
+          </label>
+          <label>
+            Unidades vendidas
+            <input id="product-sold" type="number" min="0" required value="0">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="ghost-button" type="button" id="cancel-product">Cancelar</button>
+          <button class="primary-button" type="submit">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="expense-modal" hidden>
+      <form class="modal" id="expense-form">
+        <div class="panel-head">
+          <h2>Registrar gasto</h2>
+          <button class="icon-button" type="button" data-close-modal="expense-modal" aria-label="Cerrar">x</button>
+        </div>
+
+        <input id="expense-index" type="hidden">
+        <div class="form-grid">
+          <label>
+            Categoria
+            <input id="expense-category" required placeholder="Ej: Arriendo">
+          </label>
+          <label>
+            Monto
+            <input id="expense-amount" type="number" min="0" required value="0">
+          </label>
+          <label>
+            Fecha
+            <input id="expense-date" type="date" required>
+          </label>
+          <label>
+            Nota
+            <input id="expense-note" required placeholder="Ej: Pago local">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="ghost-button" type="button" data-close-modal="expense-modal">Cancelar</button>
+          <button class="primary-button" type="submit">Guardar gasto</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="customer-modal" hidden>
+      <form class="modal" id="customer-form">
+        <div class="panel-head">
+          <h2>Nuevo cliente</h2>
+          <button class="icon-button" type="button" data-close-modal="customer-modal" aria-label="Cerrar">x</button>
+        </div>
+
+        <input id="customer-index" type="hidden">
+        <div class="form-grid">
+          <label>
+            Nombre
+            <input id="customer-name" required placeholder="Ej: Laura Perez">
+          </label>
+          <label>
+            Telefono
+            <input id="customer-phone" required placeholder="Ej: 300 123 4567">
+          </label>
+          <label>
+            Saldo pendiente
+            <input id="customer-balance" type="number" min="0" required value="0">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="ghost-button" type="button" data-close-modal="customer-modal">Cancelar</button>
+          <button class="primary-button" type="submit">Guardar cliente</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="payment-modal" hidden>
+      <form class="modal" id="payment-form">
+        <div class="panel-head">
+          <h2>Registrar abono</h2>
+          <button class="icon-button" type="button" data-close-modal="payment-modal" aria-label="Cerrar">x</button>
+        </div>
+
+        <input id="payment-customer-index" type="hidden">
+        <div class="form-grid">
+          <label>
+            Cliente
+            <input id="payment-customer-name" disabled>
+          </label>
+          <label>
+            Valor del abono
+            <input id="payment-amount" type="number" min="0" required value="0">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="ghost-button" type="button" data-close-modal="payment-modal">Cancelar</button>
+          <button class="primary-button" type="submit">Guardar abono</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="customer-detail-modal" hidden>
+      <section class="modal wide-modal">
+        <div class="panel-head">
+          <h2>Detalle de cartera</h2>
+          <button class="icon-button" type="button" data-close-modal="customer-detail-modal" aria-label="Cerrar">x</button>
+        </div>
+
+        <div class="detail-summary">
+          <article>
+            <span>Cliente</span>
+            <strong id="detail-customer-name">Cliente</strong>
+            <small id="detail-customer-phone">Telefono</small>
+          </article>
+          <article>
+            <span>Saldo pendiente</span>
+            <strong id="detail-customer-balance">$0</strong>
+            <small id="detail-customer-status">En cartera</small>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <section>
+            <h2>Compras a credito</h2>
+            <div id="detail-credit-sales" class="detail-list"></div>
+          </section>
+          <section>
+            <h2>Abonos</h2>
+            <div id="detail-payments" class="detail-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
