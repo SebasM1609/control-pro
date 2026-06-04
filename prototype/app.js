@@ -238,14 +238,41 @@ function renderSalesHistory() {
 }
 
 function renderReceipt(sale) {
+  const receiptNumber = sale.receiptNumber || state.sales.indexOf(sale) + 1 || state.sales.length;
+  const rows = sale.items
+    .map(
+      (item) => `
+        <tr>
+          <td>${item.name}</td>
+          <td>${item.quantity}</td>
+          <td>${money.format(item.price)}</td>
+          <td>${money.format(item.price * item.quantity)}</td>
+        </tr>
+      `,
+    )
+    .join("");
+
   document.querySelector("#sale-receipt").hidden = false;
   document.querySelector("#sale-receipt").innerHTML = `
-    <h3>Recibo de venta</h3>
+    <h3>Recibo #${String(receiptNumber).padStart(4, "0")}</h3>
     <p><span>Fecha</span><strong>${sale.date}</strong></p>
     <p><span>Metodo</span><strong>${paymentLabel(sale.paymentMethod)}</strong></p>
     ${sale.customerName ? `<p><span>Cliente</span><strong>${sale.customerName}</strong></p>` : ""}
-    <p><span>Productos</span><strong>${sale.items.length}</strong></p>
+    <table class="receipt-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cant.</th>
+          <th>Precio</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
     <p><span>Total</span><strong>${money.format(sale.total)}</strong></p>
+    <div class="receipt-actions">
+      <button class="ghost-button" type="button" id="print-receipt">Imprimir recibo</button>
+    </div>
   `;
 }
 
@@ -621,6 +648,7 @@ document.querySelector("#finish-sale").addEventListener("click", () => {
   }
 
   const sale = {
+    receiptNumber: state.sales.length + 1,
     date: today,
     total,
     profit,
@@ -751,6 +779,9 @@ document.addEventListener("click", (event) => {
     state.sales.splice(Number(target.dataset.deleteSale), 1);
     saveState();
     renderAll();
+  }
+  if (target.matches("#print-receipt")) {
+    window.print();
   }
 });
 

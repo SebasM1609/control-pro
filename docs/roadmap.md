@@ -2,7 +2,7 @@
 
 ## Fase 1: Prototipo vendible
 
-- Definir nombre, publico y promesa. amen sssssss
+- Definir nombre, publico y promesa.
 - Crear pantallas principales.
 - Simular datos reales.
 - Preparar demo para mostrar a negocios.
@@ -37,3 +37,5 @@
 3. Crear proyecto Next.js.
 4. Definir esquema de base de datos.
 5. Implementar login y dashboard.
+
+6..
